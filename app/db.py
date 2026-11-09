@@ -32,7 +32,7 @@ try:
     _backend = make_url(IDP_DB_URL).get_backend_name()
 except Exception:
     raise RuntimeError("IDP_DATABASE_URL has an invalid format.") from None
-if os.getenv("RENDER") and _backend != "postgresql":
+if os.getenv("RENDER") and _backend != "postgresql" and os.getenv("ALLOW_EPHEMERAL_SQLITE") != "true":
     raise RuntimeError("IDP_DATABASE_URL must point to the identity PostgreSQL database on Render.")
 
 is_sqlite = _backend == "sqlite"

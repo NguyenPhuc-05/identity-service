@@ -28,7 +28,7 @@ Chạy `python -m pytest -q` với môi trường ảo đang kích hoạt. CI c�
 
 ## Triển khai riêng trên Render
 
-1. Tạo PostgreSQL cho định danh và cấu hình URL qua `IDP_DATABASE_URL` của Web Service. Trên Render dịch vụ yêu cầu PostgreSQL. SQLite chỉ dành cho máy cá nhân.
+1. Tạo PostgreSQL cho định danh và cấu hình URL qua `IDP_DATABASE_URL` của Web Service. Trên Render dịch vụ mặc định yêu cầu PostgreSQL. Bản demo có thể đặt `ALLOW_EPHEMERAL_SQLITE=true` để dùng SQLite tạm; tài khoản thử có thể mất khi dịch vụ ngủ hoặc triển khai lại.
 2. Đặt `CLIENT_IDS` thành danh sách client hợp lệ và `FRONTEND_ORIGINS` thành danh sách origin của frontend được phép gọi. Ví dụ Iris dùng `iris-svm-api`.
 3. Đặt khóa ký và thông tin chủ sở hữu trong biến môi trường. Với hợp đồng HS256 hiện tại, chỉ chia sẻ khóa ký với backend ứng dụng tin cậy. Mỗi backend xác thực `aud` của chính ứng dụng.
 4. Khởi chạy `identity-service-v2` từ `render.yaml` và thử `/health`, `/register`, `/login` trước khi trỏ frontend tới URL mới.
