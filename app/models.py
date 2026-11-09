@@ -2,7 +2,7 @@ import os
 import secrets
 import bcrypt
 from datetime import datetime, timezone
-from sqlalchemy import Column, Integer, String, DateTime, Boolean, inspect, text
+from sqlalchemy import Column, Integer, String, DateTime, Boolean, event, inspect, text
 from .db import Base, engine, SessionLocal
 from .public_secrets import is_public_secret
 
@@ -16,6 +16,13 @@ class User(Base):
     created_at = Column(DateTime, default=lambda: datetime.now(timezone.utc), nullable=False)
     last_login_at = Column(DateTime, nullable=True)
     is_owner = Column(Boolean, default=False, nullable=False)
+
+
+@event.listens_for(User, "before_insert")
+def assign_demo_user_id(mapper, connection, user):
+    # A fresh SQLite file would otherwise reuse IDs while another service still has their records.
+    if user.id is None and connection.dialect.name == "sqlite" and os.getenv("ALLOW_EPHEMERAL_SQLITE") == "true":
+        user.id = secrets.randbelow(1 << 52) + (1 << 52)
 
 
 class Client(Base):
